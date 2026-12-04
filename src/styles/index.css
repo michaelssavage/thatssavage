@@ -67,11 +67,11 @@
   }
 
   footer :focus-visible {
-    outline-color: var(--lemon-yellow);
+    outline-color: var(--fluoro-pink);
   }
 
   ::selection {
-    background-color: var(--lemon-yellow);
+    background-color: var(--fluoro-pink);
     color: var(--ink);
   }
 
@@ -174,14 +174,6 @@
     line-height: 1.2;
   }
 
-  .tile-divider {
-    border-top: var(--border-frame);
-    @media (width >= theme(--breakpoint-xl)) {
-      border-top: 0;
-      border-left: var(--border-frame);
-    }
-  }
-
   .terms ul {
     list-style: disc;
   }
@@ -199,12 +191,6 @@
     }
     &[aria-invalid="true"] {
       box-shadow: 4px 4px 0 var(--fluoro-pink);
-    }
-  }
-
-  .tile-divider-pair {
-    @media (width >= theme(--breakpoint-md)) {
-      border-left: var(--border-frame);
     }
   }
 
@@ -321,10 +307,7 @@
       display: flex;
       gap: var(--space-2);
     }
-    & > li:nth-child(odd) > span {
-      color: var(--lemon-yellow);
-    }
-    & > li:nth-child(even) > span {
+    & > li > span {
       color: var(--fluoro-pink);
     }
   }
@@ -422,8 +405,8 @@
     }
   }
 
-  /* Stamp that straightens and lifts off the page on hover. */
-  .eire-stamp {
+  /* Shamrock that straightens and lifts off the page on hover. */
+  .shamrock {
     rotate: 6deg;
     transition:
       rotate 150ms ease-out,
@@ -454,7 +437,7 @@
   --toastify-color-dark: var(--ink);
   --toastify-color-info: var(--cobalt);
   --toastify-color-success: var(--cobalt);
-  --toastify-color-warning: var(--lemon-yellow);
+  --toastify-color-warning: var(--blush);
   --toastify-color-error: var(--fluoro-pink);
   --toastify-text-color-light: var(--ink);
   --toastify-font-family: var(--font-oswald);

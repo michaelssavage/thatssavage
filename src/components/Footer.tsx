@@ -5,7 +5,7 @@ import { irishDate } from "utils/irish-date";
 const item =
   "flex w-fit mb-2 items-center gap-2 text-paper no-underline hover:underline [&_svg]:size-6 [&_svg]:shrink-0";
 
-const heading = "mb-4 text-lemon-yellow";
+const heading = "mb-4 text-fluoro-pink";
 
 export const Footer = () => (
   <footer className="mt-16 overflow-hidden bg-ink text-paper">
@@ -106,7 +106,7 @@ export const Footer = () => (
           </p>
           <PageLink
             to="/terms-and-conditions"
-            className="mt-2 bg-paper text-ink hover:bg-lemon-yellow"
+            className="mt-2 bg-paper text-ink hover:bg-fluoro-pink"
           >
             Terms & Conditions
           </PageLink>

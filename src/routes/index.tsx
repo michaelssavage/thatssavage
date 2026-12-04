@@ -4,12 +4,13 @@ import clonmany from "assets/customers/clonmany.jpg";
 import country from "assets/customers/country-fit.jpg";
 import disney from "assets/customers/disney.jpg";
 import keren from "assets/customers/keren-hen.jpg";
-import eireStamp from "assets/eire-stamp.png";
+import shamrock from "assets/shamrock.png";
 import tapeOne from "assets/tape/tape-1.png";
 import tapeTwo from "assets/tape/tape-2.png";
 import { Figure } from "components/figure";
 import { PageLink } from "components/page-link";
 import { cards } from "content/card-array";
+import { useRef } from "react";
 
 const customers = [
   {
@@ -82,6 +83,14 @@ const TickerGroup = ({ hidden = false }: { hidden?: boolean }) => (
 );
 
 function HomeRoute() {
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const scrollGallery = (direction: 1 | -1) => {
+    const gallery = galleryRef.current!;
+    gallery.scrollBy({
+      left: direction * gallery.firstElementChild!.clientWidth,
+    });
+  };
+
   return (
     <main>
       <div className="sheet mt-4">
@@ -93,11 +102,14 @@ function HomeRoute() {
               <span className="group-hover:hidden">.</span>
               <span className="group-hover:inline hidden">!</span>
             </h1>
+            <p className="mb-2 text-xl">
+              Custom garment printing, poster print &amp; logo design.
+            </p>
             <p className="mb-2 text-xl italic">
               There are enough rules in life. That&apos;s showbiz baby!
             </p>
             <p className="price-line mb-0">
-              <mark className="bg-transparent bg-linear-to-t from-lemon-yellow from-50% to-transparent to-50% text-ink box-decoration-clone">
+              <mark className="bg-transparent bg-linear-to-t from-fluoro-pink from-50% to-transparent to-50% text-ink box-decoration-clone">
                 T-shirts from €20 · Hoodies from €35
               </mark>
             </p>
@@ -134,34 +146,32 @@ function HomeRoute() {
         </div>
       </div>
 
-      <div className="sheet">
-        <section className="frame mt-16 grid md:grid-cols-2 xl:grid-cols-3">
-          <article className="p-8 md:col-span-2 xl:col-span-1">
-            <h2>From sketch to sleeve</h2>
-            <p className="dropcap">
-              Over 10 years of design and garment printing means we can draw the
-              logo, make a sample, and print the finished garment using
-              whichever method suits it best.
+      <section className="mt-16 grid lg:grid-cols-2">
+        <div className="group flex flex-col justify-center px-4 py-6 md:px-8">
+          <article className="frame shadow-hard w-11/12 max-w-md -rotate-2 self-start bg-paper p-4 transition-transform duration-300 group-has-hover:-translate-x-2 group-has-hover:-translate-y-4 group-has-hover:-rotate-3">
+            <h2 className="text-2xl">From sketch to sleeve</h2>
+            <p>
+              Over 10 years of design and printing. We draw the logo, make a
+              sample and print it whichever way suits best.
             </p>
             <PageLink to="/about">How we print</PageLink>
           </article>
-          <article className="tile-divider relative bg-cobalt p-8 text-paper">
+          <article className="frame shadow-hard relative -mt-2 w-11/12 max-w-md rotate-1 self-end bg-cobalt p-4 text-paper transition-transform duration-300 group-has-hover:translate-x-2 group-has-hover:rotate-2">
             <img
-              src={eireStamp}
+              src={shamrock}
               alt=""
               aria-hidden="true"
-              className="eire-stamp absolute top-4 right-4 size-28"
+              className="shamrock absolute -top-8 right-4 size-24"
             />
-            <h2 className="pr-28">Irish owned</h2>
+            <h2 className="pr-16 text-2xl">Irish owned</h2>
             <p>
-              We take pride in where we are from and what we do. By supporting
-              us you are supporting local. Tabhair aire duit féin (look after
-              yourself) and skip the mega online marketplaces.
+              Support local and skip the mega marketplaces. Tabhair aire duit
+              féin (look after yourself).
             </p>
             <PageLink to="/about">About us</PageLink>
           </article>
-          <article className="tile-divider tile-divider-pair bg-lemon-yellow p-8">
-            <h2>Ready when you need it</h2>
+          <article className="frame shadow-hard relative -mt-4 w-11/12 max-w-md -rotate-1 self-center bg-fluoro-pink p-4 transition-transform duration-300 group-has-hover:translate-y-6 group-has-hover:-rotate-2">
+            <h2 className="text-2xl">Ready when you need it</h2>
             {/* TODO(owner): confirm the number of working days with the owner, then restore the "Fast turnaround" heading with that number. Do not invent one. */}
             <p>
               Tell us the date — a hen, a match, a graduation — and we&apos;ll
@@ -169,23 +179,21 @@ function HomeRoute() {
             </p>
             <PageLink to="/about">FAQs</PageLink>
           </article>
-        </section>
+        </div>
 
-        <section className="mt-16">
-          <h2 className="mb-8">What we can do</h2>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="flex min-w-0 flex-col justify-center gap-4 py-6">
+          <div
+            ref={galleryRef}
+            role="region"
+            aria-label="Product gallery"
+            className="flex snap-x scroll-px-4 scrollbar-none gap-4 overflow-x-auto scroll-smooth px-4 md:scroll-px-8 md:px-8"
+          >
             {cards.map(({ img, label }, index) => (
               <Figure
                 key={label}
                 n={firstCardFigureNumber + index}
                 label={label}
-                className={
-                  index === 0
-                    ? "col-span-2 lg:row-span-2"
-                    : index === cards.length - 1
-                      ? "col-span-2 lg:col-span-1"
-                      : ""
-                }
+                className="w-3/4 shrink-0 snap-start sm:w-4/9 *:last:text-ink"
               >
                 <img
                   src={img}
@@ -193,31 +201,52 @@ function HomeRoute() {
                   width={720}
                   height={720}
                   loading="lazy"
-                  className={`w-full object-cover ${index === 0 ? "aspect-square lg:aspect-auto lg:min-h-0 lg:flex-1" : "aspect-square"}`}
+                  className="frame aspect-3/4 w-full object-cover lg:max-xl:aspect-2/3"
                 />
               </Figure>
             ))}
             <Figure
               n={posterFigureNumber}
               label="Poster prints"
-              className="max-sm:col-span-2"
+              className="w-3/4 shrink-0 snap-start sm:w-4/9 *:last:text-ink"
             >
-              <div className="flex aspect-square max-sm:aspect-auto flex-col justify-between gap-4 grain bg-paper p-4 text-ink border-ink-muted border-1">
-                <p className="mb-0 font-chango text-3xl leading-tight lg:max-xl:text-xl">
+              <div className="frame grain flex aspect-3/4 lg:max-xl:aspect-2/3 flex-col justify-between gap-4 bg-paper p-4 text-ink">
+                <p className="mb-0 font-chango text-2xl leading-tight">
                   “Be Grand Hi!”
                 </p>
-                <p className="mb-0 font-chango text-3xl leading-tight lg:max-xl:text-xl">
+                <p className="mb-0 font-chango text-2xl leading-tight">
                   “That&apos;s a Holy Tarra”
                 </p>
               </div>
             </Figure>
           </div>
-          <div className="mt-8">
-            <PageLink to="/prints">View more</PageLink>
+          <div className="flex flex-wrap items-center justify-between gap-4 px-4 md:px-8">
+            <h2 className="poster-line mb-0 text-4xl">What we can do</h2>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                aria-label="Previous products"
+                className="button button-paper"
+                onClick={() => scrollGallery(-1)}
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                aria-label="More products"
+                className="button button-paper"
+                onClick={() => scrollGallery(1)}
+              >
+                →
+              </button>
+              <PageLink to="/prints">View more</PageLink>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="frame shadow-hard mt-16 grid gap-8 bg-lemon-yellow p-8 text-ink lg:grid-cols-2 lg:items-center">
+      <div className="sheet">
+        <section className="frame shadow-hard mt-16 grid gap-8 bg-fluoro-pink p-8 text-ink lg:grid-cols-2 lg:items-center">
           <p className="poster-line mb-0">
             One hoodie
             <br />
@@ -231,7 +260,7 @@ function HomeRoute() {
               need and we&apos;ll work out the rest.
             </p>
             <div className="flex flex-wrap items-center gap-4">
-              <Link to="/contact" className="button button-paper">
+              <Link to="/contact" className="button">
                 Contact us →
               </Link>
               <a

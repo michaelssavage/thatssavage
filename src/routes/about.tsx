@@ -5,7 +5,7 @@ import { PageLink } from "components/page-link";
 const faqs = [
   {
     question: "How much does a t-shirt/ jumper/ hoodie cost?",
-    tint: "bg-lemon-yellow text-ink",
+    tint: "bg-blush text-ink",
     answer:
       "As a really rough estimate, T-shirts start from €20-25 upwards while jumpers and hoodies from €35 upwards. The prices depends on many factors like how many items you want, what size of clothing, the amount of colours and type of printing you want, and how fast you need the job done among other things. Bulk orders apply and the more items you buy the lower the price will be per item of clothing. This is why it is best to get in contact for a quote.",
   },
@@ -117,7 +117,7 @@ function AboutRoute() {
             </p>
           </div>
 
-          <div className={`${panel} tile-divider-top bg-lemon-yellow`}>
+          <div className={`${panel} tile-divider-top bg-cobalt text-paper`}>
             <h3>Poster prints</h3>
             <p className="mb-0">
               Not just garments. We also print posters, including our own Irish
