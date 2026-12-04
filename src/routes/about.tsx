@@ -1,29 +1,24 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Fold } from "components/fold";
-import { PageLink } from "components/page-link";
 
 const faqs = [
   {
     question: "How much does a t-shirt/ jumper/ hoodie cost?",
-    tint: "bg-fluoro-pink text-ink",
     answer:
       "As a really rough estimate, T-shirts start from €20-25 upwards while jumpers and hoodies from €35 upwards. The prices depends on many factors like how many items you want, what size of clothing, the amount of colours and type of printing you want, and how fast you need the job done among other things. Bulk orders apply and the more items you buy the lower the price will be per item of clothing. This is why it is best to get in contact for a quote.",
   },
   {
     question: "How long does a print job take?",
-    tint: "bg-cobalt text-paper",
     answer:
       "If the garment you require is in stock, it may only take 1-2 days. If your order needs to be specifically ordered in, it may take up to two weeks for an order to be completed. During busy periods like Christmas shipping times can vary to That's Savage.",
   },
   {
     question: "Do you supply clothes for print?",
-    tint: "bg-fluoro-pink text-ink",
     answer:
       "Of course! Discuss with us what sort of color and size clothing you want and we can order in the vast majority of garments for printing for you from our suppliers in Ireland and the UK. If you have a football jersey required for printing, its best that is supplied by the customer.",
   },
   {
     question: "Can I bring my own clothes to get printed?",
-    tint: "text-ink",
     answer:
       "Absolutely, if you want to supply garments that you'd prefer printed, that's not a problem.",
   },
@@ -63,13 +58,13 @@ function AboutRoute() {
         </p>
       </header>
 
-      <section className="frame relative mt-8 grid bg-cobalt p-8 text-paper lg:grid-cols-12 lg:gap-8">
+      <section className="frame relative mt-8 grid -rotate-1 bg-cobalt p-8 text-paper lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <h2>Meet Declan Savage</h2>
           <img
             src="/logo.png"
             alt="That's Savage logo"
-            className="absolute -top-12 md:-top-8 right-2 md:right-8 size-32 sm:size-35 lg:size-40 lg:static lg:-mt-14 lg:ml-auto hover:scale-x-[-1]"
+            className="absolute -top-8 md:-top-4 right-6 md:right-16 size-32 sm:size-35 lg:size-40 lg:static lg:-mt-8 lg:ml-auto lg:mr-8 hover:scale-x-[-1]"
           />
         </div>
         <div className="max-w-prose lg:col-span-8">
@@ -96,10 +91,10 @@ function AboutRoute() {
         <section className="lg:col-span-6">
           <h2 className="mb-8">FAQs</h2>
           <div className="flex flex-col gap-4">
-            {faqs.map(({ question, tint, answer }) => (
+            {faqs.map(({ question, answer }, index) => (
               <Fold
                 key={question}
-                tint={tint}
+                tint={index === 0 ? "bg-ink text-paper" : "text-ink"}
                 summary={<h3 className="mb-0">{question}</h3>}
               >
                 <p className="mb-0 max-w-prose">{answer}</p>
@@ -117,7 +112,7 @@ function AboutRoute() {
             </p>
           </div>
 
-          <div className={`${panel} tile-divider-top bg-cobalt text-paper`}>
+          <div className={`${panel} tile-divider-top bg-lime-green`}>
             <h3>Poster prints</h3>
             <p className="mb-0">
               Not just garments. We also print posters, including our own Irish
@@ -133,7 +128,9 @@ function AboutRoute() {
               suitable print method.
             </p>
             <p>For more details, a visual and a quote:</p>
-            <PageLink to="/contact">Get in touch</PageLink>
+            <Link to="/contact" className="button">
+              Get in touch →
+            </Link>
           </div>
         </aside>
       </div>
