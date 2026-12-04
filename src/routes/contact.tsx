@@ -79,10 +79,10 @@ function ContactRoute() {
         />
       </div>
 
-      <div className="relative border-4 border-dashed border-ink bg-paper p-8 lg:col-span-6">
+      <div className="relative border-4 border-dashed border-paper bg-cobalt p-8 text-paper lg:col-span-6">
         <span
           aria-hidden="true"
-          className="absolute -top-4 left-8 bg-paper px-2 text-2xl leading-none"
+          className="absolute -top-4 left-8 px-2 text-2xl leading-none text-ink"
         >
           ✂
         </span>

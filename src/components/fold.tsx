@@ -17,7 +17,7 @@ export const Fold = ({ tint, summary, children }: FoldProps) => (
       </div>
       <span
         aria-hidden="true"
-        className="flex size-8 shrink-0 items-center justify-center border-2 border-current font-oswald text-2xl leading-none max-xs:absolute max-xs:top-2 max-xs:right-2"
+        className="flex size-8 shrink-0 items-center justify-center border-2 border-current font-oswald text-2xl leading-none group-hover:text-fluoro-pink max-xs:absolute max-xs:top-2 max-xs:right-2"
       >
         <span className="group-data-panel-open:hidden">+</span>
         <span className="hidden group-data-panel-open:inline">{"−"}</span>

@@ -63,7 +63,7 @@ export const Navbar = () => {
           href="https://wa.me/353872105305"
           target="_blank"
           rel="noreferrer"
-          className="label flex min-h-12 items-center border-2 border-ink bg-lemon-yellow px-6 text-ink no-underline hover:bg-ink hover:text-paper xl:justify-self-end"
+          className="label flex min-h-12 items-center border-ink px-6 text-ink underline hover:bg-ink hover:text-paper lg:border-2 lg:bg-lemon-yellow lg:no-underline xl:justify-self-end"
         >
           WhatsApp us
         </a>

@@ -307,9 +307,6 @@
       display: flex;
       gap: var(--space-2);
     }
-    & > li > span {
-      color: var(--fluoro-pink);
-    }
   }
 
   /* Subtle two-ink halftone over a photo: cobalt and pink dot screens printed over a greyscale photo, offset like a misregistered print, fading out toward the middle. */
@@ -361,6 +358,13 @@
   }
 
   /* One quick spin on hover, then back to its tilt. */
+  .stamp-spin {
+    rotate: -6deg;
+    &:hover {
+      animation: spin-once 600ms ease-out;
+    }
+  }
+
   .letter-pop > span {
     display: inline-block;
     white-space: pre;
@@ -419,9 +423,13 @@
 
   /* Footer wordmark, cropped by its container. */
   .footer-wordmark-crop {
-    --wordmark-size: min(15vw, 200px);
+    /* SAVAGE inks 5.6em wide in Chango, so on mobile this lines the S up with the sheet padding. */
+    --wordmark-size: calc((100vw - 2 * var(--space-2)) / 5.6);
     height: calc(var(--wordmark-size) * 0.62);
     overflow: hidden;
+    @media (width >= theme(--breakpoint-md)) {
+      --wordmark-size: min(15vw, 200px);
+    }
   }
   .footer-wordmark {
     font-family: var(--font-chango);
@@ -445,6 +453,15 @@
   border: var(--border-frame);
   border-radius: 0;
   box-shadow: var(--shadow-hard);
+}
+
+@keyframes spin-once {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 354deg;
+  }
 }
 
 @keyframes letter-pop {

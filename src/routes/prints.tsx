@@ -34,14 +34,14 @@ const collagePics = [
     title: "Outerwear",
     description:
       "Masks, neck ties, hats, snoods, shorts, tote bags, school bags",
-    tint: "bg-fluoro-pink text-ink",
+    tint: "bg-ink text-paper",
     collagePic: maskCollage,
     images: otherWear,
   },
   {
     title: "Workwear",
     description: "Aprons, bodywarmers, jackets, hi-vis jackets",
-    tint: "text-ink",
+    tint: "bg-fluoro-pink text-ink",
     collagePic: workWearCollage,
     images: workWear,
   },

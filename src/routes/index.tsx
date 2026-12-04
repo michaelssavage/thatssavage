@@ -5,6 +5,7 @@ import country from "assets/customers/country-fit.jpg";
 import disney from "assets/customers/disney.jpg";
 import keren from "assets/customers/keren-hen.jpg";
 import shamrock from "assets/shamrock.png";
+import tshirt from "assets/t-shirt.png";
 import { Figure } from "components/figure";
 import { PageLink } from "components/page-link";
 import { cards } from "content/card-array";
@@ -72,7 +73,7 @@ const TickerGroup = ({ hidden = false }: { hidden?: boolean }) => (
     {tickerWords.map((word) => (
       <li key={word}>
         {word}
-        <span aria-hidden="true">✦</span>
+        <img src={tshirt} alt="" className="size-5 self-center" />
       </li>
     ))}
   </ul>
@@ -101,9 +102,6 @@ function HomeRoute() {
             </h1>
             <p className="mb-2 text-xl">
               Custom garment printing, poster print &amp; logo design.
-            </p>
-            <p className="mb-2 text-xl italic">
-              There are enough rules in life. That&apos;s showbiz baby!
             </p>
             <p className="price-line mb-0">
               <mark className="bg-transparent bg-linear-to-t from-fluoro-pink from-50% to-transparent to-50% text-ink box-decoration-clone">

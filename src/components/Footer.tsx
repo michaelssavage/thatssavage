@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import stamp from "assets/deartha-i-muineachan.png";
 import { FacebookIcon } from "components/Icons/Facebook";
 import { InstagramIcon } from "components/Icons/Instagram";
 import { LinkedInIcon } from "components/Icons/LinkedIn";
@@ -107,7 +108,17 @@ export const Footer = () => (
             Terms & Conditions
           </Link>
         </section>
+
+        <img
+          src={stamp}
+          alt="Deartha i Muineachán (designed in Monaghan)"
+          loading="lazy"
+          className="stamp-spin mx-auto size-32 sm:mr-0 sm:size-40"
+        />
       </div>
+      <p className="mt-8 mb-0 text-center text-xl italic">
+        That&apos;s showbiz baby!
+      </p>
     </div>
     <div className="footer-wordmark-crop" aria-hidden="true">
       <p className="footer-wordmark mb-0 text-center">SAVAGE</p>

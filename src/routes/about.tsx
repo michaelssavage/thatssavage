@@ -59,12 +59,12 @@ function AboutRoute() {
       </header>
 
       <section className="frame relative mt-8 grid -rotate-1 bg-cobalt p-8 text-paper lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-4">
+        <div className="flex flex-col-reverse lg:col-span-4 lg:block">
           <h2>Meet Declan Savage</h2>
           <img
             src="/logo.png"
             alt="That's Savage logo"
-            className="absolute -top-8 md:-top-4 right-6 md:right-16 size-32 sm:size-35 lg:size-40 lg:static lg:-mt-8 lg:ml-auto lg:mr-8 hover:scale-x-[-1]"
+            className="-mt-16 ml-auto size-32 sm:size-40 lg:-mt-8 lg:mr-8 hover:scale-x-[-1]"
           />
         </div>
         <div className="max-w-prose lg:col-span-8">
