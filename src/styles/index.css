@@ -6,10 +6,6 @@
   box-shadow: var(--shadow-hard);
 }
 
-@utility misprint {
-  text-shadow: var(--misprint);
-}
-
 @utility misprint-small {
   text-shadow: var(--misprint-small);
 }
@@ -88,7 +84,6 @@
   h1 {
     font-size: 40px;
     line-height: 1.05;
-    text-shadow: var(--misprint);
     @media (width >= theme(--breakpoint-md)) {
       font-size: 64px;
     }

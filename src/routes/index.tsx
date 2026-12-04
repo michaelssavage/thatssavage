@@ -94,7 +94,7 @@ function HomeRoute() {
       <div className="sheet mt-4">
         <section className="grid justify-items-center gap-4 py-4 lg:grid-cols-2 lg:items-center lg:gap-x-8">
           <div className="text-center lg:justify-self-start lg:text-left">
-            <h1 className="poster-line hyphens-none group text-shadow-none">
+            <h1 className="poster-line hyphens-none group">
               No minimum
               <br /> order
               <span className="group-hover:hidden">.</span>
