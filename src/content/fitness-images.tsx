@@ -1,9 +1,9 @@
-import gakpo from "assets/prints/fitness/gakpo.jpg";
-import monaghan from "assets/prints/fitness/monaghan.jpg";
-import newcastle from "assets/prints/fitness/newcastle.jpg";
-import pinkArsenal from "assets/prints/fitness/pinkArsenal.jpg";
-import sgElite from "assets/prints/fitness/sgElite.jpg";
-import williamson from "assets/prints/fitness/williamson.jpg";
+import gakpo from "assets/prints/fitness/gakpo.avif";
+import monaghan from "assets/prints/fitness/monaghan.avif";
+import newcastle from "assets/prints/fitness/newcastle.avif";
+import pinkArsenal from "assets/prints/fitness/pinkArsenal.avif";
+import sgElite from "assets/prints/fitness/sgElite.avif";
+import williamson from "assets/prints/fitness/williamson.avif";
 import { ImageBlockProps } from "types/data";
 
 export const fitnessImages: ImageBlockProps[] = [

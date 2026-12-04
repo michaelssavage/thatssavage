@@ -28,7 +28,7 @@ export const Navbar = () => {
           <span key={colour} className={colour} />
         ))}
       </div>
-      <div className="sheet grid justify-items-center gap-4 py-4 lg:flex lg:items-center lg:justify-between xl:grid xl:grid-cols-3">
+      <div className="sheet grid justify-items-center gap-4 pt-4 xs:py-4 lg:flex lg:items-center lg:justify-between xl:grid xl:grid-cols-3">
         <Link
           to="/"
           aria-label={logoText}
@@ -51,7 +51,7 @@ export const Navbar = () => {
                 <Link
                   to={link}
                   aria-current={pathname === link ? "page" : undefined}
-                  className="label flex min-h-10 items-center border-2 border-ink px-4 text-ink no-underline hover:bg-ink hover:text-paper aria-[current=page]:bg-ink aria-[current=page]:text-paper"
+                  className="label flex min-h-10 items-center border-2 border-ink px-2 xs:px-4 text-ink no-underline hover:bg-ink hover:text-paper aria-[current=page]:bg-ink aria-[current=page]:text-paper"
                 >
                   {name}
                 </Link>

@@ -94,7 +94,11 @@ function AboutRoute() {
             {faqs.map(({ question, answer }, index) => (
               <Fold
                 key={question}
-                tint={index === 0 ? "bg-ink text-paper" : "text-ink"}
+                tint={
+                  index === 0
+                    ? "bg-ink text-paper hover:text-fluoro-pink!"
+                    : "text-ink hover:text-fluoro-pink!"
+                }
                 summary={<h3 className="mb-0 max-xs:pr-12">{question}</h3>}
               >
                 <p className="mb-0 max-w-prose">{answer}</p>

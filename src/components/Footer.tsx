@@ -1,12 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import stamp from "assets/deartha-i-muineachan.png";
+import stamp from "assets/deartha-i-muineachan.avif";
 import { FacebookIcon } from "components/Icons/Facebook";
 import { InstagramIcon } from "components/Icons/Instagram";
 import { LinkedInIcon } from "components/Icons/LinkedIn";
 import { irishDate } from "utils/irish-date";
 
-const item =
-  "mb-2 block w-fit text-paper no-underline hover:underline";
+const item = "mb-2 block w-fit text-paper no-underline hover:underline";
 
 const heading = "mb-4 text-fluoro-pink";
 
@@ -73,6 +72,7 @@ export const Footer = () => (
               href="https://www.linkedin.com/in/liam-savage-72b532101"
               target="_blank"
               rel="noreferrer"
+              className="no-underline hover:underline"
             >
               Liam
             </a>
@@ -81,6 +81,7 @@ export const Footer = () => (
               href="https://www.michaelsavage.ie"
               target="_blank"
               rel="noreferrer"
+              className="no-underline hover:underline"
             >
               Michael
             </a>
@@ -89,23 +90,25 @@ export const Footer = () => (
               href="https://www.meganmoylan.com"
               target="_blank"
               rel="noreferrer"
+              className="no-underline hover:underline"
             >
               Megan
             </a>
           </p>
-          <p>
-            Loved by{" "}
-            <a
-              href="https://www.instagram.com/the_jiving_strongman/?hl=en"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Declan
-            </a>
-            {` · ${irishDate().year}`}
-          </p>
-          <Link to="/terms-and-conditions" className="text-paper">
+          <a
+            href="https://www.instagram.com/the_jiving_strongman/?hl=en"
+            target="_blank"
+            rel="noreferrer"
+            className="my-2 block no-underline hover:underline"
+          >
+            Loved by Declan
+          </a>
+          <Link
+            to="/terms-and-conditions"
+            className="my-2 block text-paper no-underline hover:underline"
+          >
             Terms & Conditions
+            {` · ${irishDate().year}`}
           </Link>
         </section>
 

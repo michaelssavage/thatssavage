@@ -1,12 +1,12 @@
-import hen from "assets/prints/clothes/amyHen.jpg";
-import teddy from "assets/prints/clothes/aoifeBirthday.jpg";
-import birthday from "assets/prints/clothes/birthday.jpg";
-import colorBlind from "assets/prints/clothes/colourblind.jpg";
-import fixIt from "assets/prints/clothes/fixit.jpg";
-import stag from "assets/prints/clothes/micksStag.jpg";
-import clock from "assets/prints/clothes/oclock.jpg";
-import tag from "assets/prints/clothes/tagMeGently.jpg";
-import tiktok from "assets/prints/clothes/tiktok.jpg";
+import hen from "assets/prints/clothes/amyHen.avif";
+import teddy from "assets/prints/clothes/aoifeBirthday.avif";
+import birthday from "assets/prints/clothes/birthday.avif";
+import colorBlind from "assets/prints/clothes/colourblind.avif";
+import fixIt from "assets/prints/clothes/fixit.avif";
+import stag from "assets/prints/clothes/micksStag.avif";
+import clock from "assets/prints/clothes/oclock.avif";
+import tag from "assets/prints/clothes/tagMeGently.avif";
+import tiktok from "assets/prints/clothes/tiktok.avif";
 import { ImageBlockProps } from "types/data";
 
 export const clothesImages: ImageBlockProps[] = [

@@ -1,11 +1,11 @@
-import todd from "assets/jobs/todd-work.jpg";
-import jersey from "assets/jobs/jersey.jpg";
-import hens from "assets/jobs/hens.jpg";
-import funny from "assets/jobs/funny-tshirt.jpg";
-import hats from "assets/jobs/hats.jpg";
-import graduates from "assets/jobs/graduates.jpg";
-import totebags from "assets/jobs/totebags.jpg";
-import teddy from "assets/jobs/teddy.jpg";
+import todd from "assets/jobs/todd-work.avif";
+import jersey from "assets/jobs/jersey.avif";
+import hens from "assets/jobs/hens.avif";
+import funny from "assets/jobs/funny-tshirt.avif";
+import hats from "assets/jobs/hats.avif";
+import graduates from "assets/jobs/graduates.avif";
+import totebags from "assets/jobs/totebags.avif";
+import teddy from "assets/jobs/teddy.avif";
 
 export const cards = [
   { img: todd, label: "Work Attire" },

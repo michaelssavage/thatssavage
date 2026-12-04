@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import bride from "assets/customers/bride.jpg";
-import clonmany from "assets/customers/clonmany.jpg";
-import country from "assets/customers/country-fit.jpg";
-import disney from "assets/customers/disney.jpg";
-import keren from "assets/customers/keren-hen.jpg";
-import shamrock from "assets/shamrock.png";
-import tshirt from "assets/t-shirt.png";
+import bride from "assets/customers/bride.avif";
+import clonmany from "assets/customers/clonmany.avif";
+import country from "assets/customers/country-fit.avif";
+import disney from "assets/customers/disney.avif";
+import keren from "assets/customers/keren-hen.avif";
+import shamrock from "assets/shamrock.avif";
+import tshirt from "assets/t-shirt.avif";
 import { Figure } from "components/figure";
 import { PageLink } from "components/page-link";
 import { cards } from "content/card-array";

@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
 import { Collapsible } from "@base-ui/react/collapsible";
+import { ReactNode } from "react";
 
 interface FoldProps {
   tint: string;
@@ -10,7 +10,7 @@ interface FoldProps {
 export const Fold = ({ tint, summary, children }: FoldProps) => (
   <Collapsible.Root className="frame">
     <Collapsible.Trigger
-      className={`${tint} group relative flex w-full cursor-pointer items-center gap-4 p-2 text-left hover:bg-ink hover:text-paper xs:p-4`}
+      className={`group relative flex w-full cursor-pointer items-center gap-4 p-2 text-left hover:text-paper xs:p-4 ${tint}`}
     >
       <div className="flex min-w-0 flex-1 flex-col gap-4 xs:flex-row xs:items-center">
         {summary}

@@ -1,9 +1,9 @@
-import drumsheeny from "assets/prints/otherwear/drumsheeny.jpg";
-import finco from "assets/prints/otherwear/finco.jpg";
-import jds from "assets/prints/otherwear/jds.jpg";
-import shorts from "assets/prints/otherwear/shorts.jpg";
-import tie from "assets/prints/otherwear/tie.jpg";
-import verify from "assets/prints/otherwear/verify.jpg";
+import drumsheeny from "assets/prints/otherwear/drumsheeny.avif";
+import finco from "assets/prints/otherwear/finco.avif";
+import jds from "assets/prints/otherwear/jds.avif";
+import shorts from "assets/prints/otherwear/shorts.avif";
+import tie from "assets/prints/otherwear/tie.avif";
+import verify from "assets/prints/otherwear/verify.avif";
 import { ImageBlockProps } from "types/data";
 
 export const otherWear: ImageBlockProps[] = [

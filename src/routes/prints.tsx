@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import partyCollage from "assets/prints/clothes/collage.jpg";
-import fitnessCollage from "assets/prints/fitness/collage.jpg";
-import miscCollage from "assets/prints/misc/bottles.jpg";
-import maskCollage from "assets/prints/otherwear/masks.jpg";
-import workWearCollage from "assets/prints/workwear/collage.jpg";
+import partyCollage from "assets/prints/clothes/collage.avif";
+import fitnessCollage from "assets/prints/fitness/collage.avif";
+import miscCollage from "assets/prints/misc/bottles.avif";
+import maskCollage from "assets/prints/otherwear/masks.avif";
+import workWearCollage from "assets/prints/workwear/collage.avif";
 import { CollagePic } from "components/collage-pic";
 import {
   clothesImages,
@@ -18,7 +18,7 @@ const collagePics = [
     title: "Parties",
     description:
       "Hen & Stag parties, seasonal printing, funny and special occasion prints",
-    tint: "bg-fluoro-pink text-ink",
+    tint: "bg-fluoro-pink hover:bg-fluoro-pink/80 text-ink",
     collagePic: partyCollage,
     images: clothesImages,
   },
@@ -26,7 +26,7 @@ const collagePics = [
     title: "Fitness",
     description:
       "GAA Club logos, fitness t-shirts, Rugby Teams, Gym Equipment, 5-a-side",
-    tint: "bg-cobalt text-paper",
+    tint: "bg-cobalt hover:bg-cobalt/80 text-paper",
     collagePic: fitnessCollage,
     images: fitnessImages,
   },
@@ -34,21 +34,21 @@ const collagePics = [
     title: "Outerwear",
     description:
       "Masks, neck ties, hats, snoods, shorts, tote bags, school bags",
-    tint: "bg-ink text-paper",
+    tint: "bg-ink hover:bg-ink/80 text-paper",
     collagePic: maskCollage,
     images: otherWear,
   },
   {
     title: "Workwear",
     description: "Aprons, bodywarmers, jackets, hi-vis jackets",
-    tint: "bg-fluoro-pink text-ink",
+    tint: "bg-fluoro-pink hover:bg-fluoro-pink/80 text-ink",
     collagePic: workWearCollage,
     images: workWear,
   },
   {
     title: "Miscellaneous",
     description: "Water bottles, wallets, umbrellas, slippers, yoga mats",
-    tint: "bg-cobalt text-paper",
+    tint: "bg-cobalt hover:bg-cobalt/80 text-paper",
     collagePic: miscCollage,
     images: miscArray,
   },

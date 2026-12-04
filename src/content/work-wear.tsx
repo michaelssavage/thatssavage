@@ -1,9 +1,9 @@
-import arch from "assets/prints/workwear/arch.jpg";
-import blasta from "assets/prints/workwear/blasta.jpg";
-import kulBeans from "assets/prints/workwear/kulBeans.jpg";
-import mcclave from "assets/prints/workwear/mcclave.jpg";
-import scania from "assets/prints/workwear/scania.jpg";
-import slow from "assets/prints/workwear/slow.jpg";
+import arch from "assets/prints/workwear/arch.avif";
+import blasta from "assets/prints/workwear/blasta.avif";
+import kulBeans from "assets/prints/workwear/kulBeans.avif";
+import mcclave from "assets/prints/workwear/mcclave.avif";
+import scania from "assets/prints/workwear/scania.avif";
+import slow from "assets/prints/workwear/slow.avif";
 import { ImageBlockProps } from "types/data";
 
 export const workWear: ImageBlockProps[] = [
