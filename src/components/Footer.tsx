@@ -1,16 +1,36 @@
-import deantaIMuineachan from "assets/deanta-i-muineachan.png";
-import { PageLink } from "components/page-link";
+import { Link } from "@tanstack/react-router";
+import { FacebookIcon } from "components/Icons/Facebook";
+import { InstagramIcon } from "components/Icons/Instagram";
+import { LinkedInIcon } from "components/Icons/LinkedIn";
 import { irishDate } from "utils/irish-date";
 
 const item =
-  "flex w-fit mb-2 items-center gap-2 text-paper no-underline hover:underline [&_svg]:size-6 [&_svg]:shrink-0";
+  "mb-2 block w-fit text-paper no-underline hover:underline";
 
 const heading = "mb-4 text-fluoro-pink";
+
+const socials = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/thatssavage",
+    Icon: FacebookIcon,
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/thatssavage.print",
+    Icon: InstagramIcon,
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/declan-savage-a972b424",
+    Icon: LinkedInIcon,
+  },
+];
 
 export const Footer = () => (
   <footer className="mt-16 overflow-hidden bg-ink text-paper">
     <div className="sheet py-8">
-      <div className="grid gap-8 md:grid-cols-4">
+      <div className="flex flex-wrap items-start gap-x-16 gap-y-8">
         <section>
           <h3 className={heading}>Printed in Monaghan</h3>
           <a href="tel:+353872105305" className={item}>
@@ -27,43 +47,22 @@ export const Footer = () => (
           >
             Text: WhatsApp
           </a>
+          <ul className="mt-2 mb-0 -ml-2 flex list-none gap-2 p-0">
+            {socials.map(({ name, href, Icon }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={name}
+                  className="flex size-10 items-center justify-center text-paper hover:text-fluoro-pink"
+                >
+                  <Icon />
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
-
-        <section>
-          <h3 className={heading}>Find us</h3>
-          <a
-            href="https://www.facebook.com/thatssavage"
-            target="_blank"
-            rel="noreferrer"
-            className={item}
-          >
-            Facebook
-          </a>
-          <a
-            href="https://www.instagram.com/thatssavage.print"
-            target="_blank"
-            rel="noreferrer"
-            className={item}
-          >
-            Instagram
-          </a>
-          <a
-            href="https://www.linkedin.com/in/declan-savage-a972b424"
-            target="_blank"
-            rel="noreferrer"
-            className={item}
-          >
-            LinkedIn
-          </a>
-        </section>
-
-        <div className="flex flex-col items-center justify-center max-md:order-last">
-          <img
-            src={deantaIMuineachan}
-            alt="Déanta i Muineachán (Made in Monaghan) stamp"
-            className="stamp-spin size-40"
-          />
-        </div>
 
         <section>
           <h3 className={heading}>Notices</h3>
@@ -104,12 +103,9 @@ export const Footer = () => (
             </a>
             {` · ${irishDate().year}`}
           </p>
-          <PageLink
-            to="/terms-and-conditions"
-            className="mt-2 bg-paper text-ink hover:bg-fluoro-pink"
-          >
+          <Link to="/terms-and-conditions" className="text-paper">
             Terms & Conditions
-          </PageLink>
+          </Link>
         </section>
       </div>
     </div>

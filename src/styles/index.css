@@ -243,7 +243,7 @@
     background-color: var(--paper);
   }
 
-  /* Internal page link, "See the prints, P.2": paper on an ink box. */
+  /* Internal page link, "See the prints": paper on an ink box. */
   .page-link {
     display: inline-flex;
     min-height: 48px;
@@ -312,27 +312,6 @@
     }
   }
 
-  /* Photo prints */
-  .photo-print {
-    position: relative;
-    padding: 10px 10px 14px;
-    border: var(--border-hairline);
-    background-color: var(--paper);
-    box-shadow: var(--shadow-hard);
-  }
-
-  .tape {
-    position: absolute;
-    top: -16px;
-    left: 50%;
-    z-index: 1;
-    width: 128px;
-    height: auto;
-    margin-left: -64px;
-    opacity: 0.9;
-    pointer-events: none;
-  }
-
   /* Subtle two-ink halftone over a photo: cobalt and pink dot screens printed over a greyscale photo, offset like a misregistered print, fading out toward the middle. */
   .halftone {
     position: relative;
@@ -382,11 +361,31 @@
   }
 
   /* One quick spin on hover, then back to its tilt. */
-  .stamp-spin {
-    rotate: -6deg;
-    &:hover {
-      animation: spin-once 600ms ease-out;
+  .letter-pop > span {
+    display: inline-block;
+    white-space: pre;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .letter-pop:hover > span {
+      animation: letter-pop 300ms ease-out;
+      animation-delay: calc(var(--letter) * 50ms);
     }
+  }
+
+  .barcode {
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--ink) 0 2px,
+      transparent 2px 4px,
+      var(--ink) 4px 5px,
+      transparent 5px 8px,
+      var(--ink) 8px 12px,
+      transparent 12px 13px,
+      var(--ink) 13px 14px,
+      transparent 14px 18px,
+      var(--ink) 18px 21px,
+      transparent 21px 23px
+    );
   }
 
   /* Paper grain on a coloured block (the poster tile). */
@@ -437,7 +436,6 @@
   --toastify-color-dark: var(--ink);
   --toastify-color-info: var(--cobalt);
   --toastify-color-success: var(--cobalt);
-  --toastify-color-warning: var(--blush);
   --toastify-color-error: var(--fluoro-pink);
   --toastify-text-color-light: var(--ink);
   --toastify-font-family: var(--font-oswald);
@@ -449,12 +447,10 @@
   box-shadow: var(--shadow-hard);
 }
 
-@keyframes spin-once {
-  from {
-    rotate: -6deg;
-  }
-  to {
-    rotate: 354deg;
+@keyframes letter-pop {
+  50% {
+    translate: 0 -4px;
+    scale: 1.3;
   }
 }
 

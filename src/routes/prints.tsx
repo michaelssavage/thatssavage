@@ -18,7 +18,7 @@ const collagePics = [
     title: "Parties",
     description:
       "Hen & Stag parties, seasonal printing, funny and special occasion prints",
-    tint: "bg-blush text-ink",
+    tint: "bg-fluoro-pink text-ink",
     collagePic: partyCollage,
     images: clothesImages,
   },
@@ -48,7 +48,7 @@ const collagePics = [
   {
     title: "Miscellaneous",
     description: "Water bottles, wallets, umbrellas, slippers, yoga mats",
-    tint: "bg-blush text-ink",
+    tint: "bg-cobalt text-paper",
     collagePic: miscCollage,
     images: miscArray,
   },

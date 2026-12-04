@@ -5,42 +5,44 @@ import country from "assets/customers/country-fit.jpg";
 import disney from "assets/customers/disney.jpg";
 import keren from "assets/customers/keren-hen.jpg";
 import shamrock from "assets/shamrock.png";
-import tapeOne from "assets/tape/tape-1.png";
-import tapeTwo from "assets/tape/tape-2.png";
 import { Figure } from "components/figure";
 import { PageLink } from "components/page-link";
 import { cards } from "content/card-array";
 import { useRef } from "react";
+import { shuffle } from "utils/shuffle";
 
 const customers = [
   {
     img: bride,
     alt: "Bride in white on steps",
     caption: "The bride and her tribe",
-  },
-  {
-    img: country,
-    alt: "Country fit dancers",
-    caption: "The Country Fit dancers in their club tops",
-  },
-  {
-    img: disney,
-    alt: "Hen do with disney character",
-    caption: "A Disney-themed hen",
-  },
-  {
-    img: clonmany,
-    alt: "Clonmany green and red tops",
-    caption: "Clonmany, kitted out in green and red",
+    span: "col-span-2",
   },
   {
     img: keren,
     alt: "Hen tops with cocktail glasses",
     caption: "Disney hen night, all in matching tops",
+    span: "row-span-2",
+  },
+  {
+    img: country,
+    alt: "Country fit dancers",
+    caption: "The Country Fit dancers in their club tops",
+    span: "",
+  },
+  {
+    img: clonmany,
+    alt: "Clonmany green and red tops",
+    caption: "Clonmany, kitted out in green and red",
+    span: "col-span-2",
+  },
+  {
+    img: disney,
+    alt: "Hen do with disney character",
+    caption: "A Disney-themed hen",
+    span: "",
   },
 ];
-
-const tapes = [tapeOne, tapeTwo];
 
 const tickerWords = [
   "Workwear",
@@ -53,15 +55,6 @@ const tickerWords = [
   "Teddies",
 ];
 
-const printTilts = [
-  "-rotate-3",
-  "rotate-2",
-  "-rotate-1",
-  "rotate-3",
-  "-rotate-2",
-];
-const printOffsets = ["lg:mt-0", "lg:mt-8", "lg:mt-2", "lg:mt-16", "lg:mt-4"];
-
 const heroFigureNumber = 1;
 const firstCardFigureNumber = heroFigureNumber + 1;
 const posterFigureNumber = firstCardFigureNumber + cards.length;
@@ -69,6 +62,9 @@ const firstCustomerFigureNumber = posterFigureNumber + 1;
 
 export const Route = createFileRoute("/")({
   component: HomeRoute,
+  loader: () => shuffle(cards),
+  // A cached order would show first and then visibly reshuffle on return visits.
+  gcTime: 0,
 });
 
 const TickerGroup = ({ hidden = false }: { hidden?: boolean }) => (
@@ -83,6 +79,7 @@ const TickerGroup = ({ hidden = false }: { hidden?: boolean }) => (
 );
 
 function HomeRoute() {
+  const shuffledCards = Route.useLoaderData();
   const galleryRef = useRef<HTMLDivElement>(null);
   const scrollGallery = (direction: 1 | -1) => {
     const gallery = galleryRef.current!;
@@ -127,7 +124,11 @@ function HomeRoute() {
             label="Mr. Savage himself"
             className="lg:order-first lg:justify-self-end"
           >
-            <div className="frame shadow-hard bg-cobalt px-8 pt-4">
+            <div className="frame shadow-hard relative bg-cobalt px-8 pt-4">
+              <span
+                aria-hidden="true"
+                className="barcode absolute inset-y-0 -left-8 hidden w-4 opacity-40 sm:block"
+              />
               <img
                 src="/self-portrait.png"
                 alt="Self portrait"
@@ -188,7 +189,7 @@ function HomeRoute() {
             aria-label="Product gallery"
             className="flex snap-x scroll-px-4 scrollbar-none gap-4 overflow-x-auto scroll-smooth px-4 md:scroll-px-8 md:px-8"
           >
-            {cards.map(({ img, label }, index) => (
+            {shuffledCards.map(({ img, label }, index) => (
               <Figure
                 key={label}
                 n={firstCardFigureNumber + index}
@@ -210,7 +211,7 @@ function HomeRoute() {
               label="Poster prints"
               className="w-3/4 shrink-0 snap-start sm:w-4/9 *:last:text-ink"
             >
-              <div className="frame grain flex aspect-3/4 lg:max-xl:aspect-2/3 flex-col justify-between gap-4 bg-paper p-4 text-ink">
+              <div className="frame grain flex aspect-3/4 lg:max-xl:aspect-2/3 flex-col justify-between gap-4 bg-fluoro-pink p-4 text-ink">
                 <p className="mb-0 font-chango text-2xl leading-tight">
                   “Be Grand Hi!”
                 </p>
@@ -246,7 +247,7 @@ function HomeRoute() {
       </section>
 
       <div className="sheet">
-        <section className="frame shadow-hard mt-16 grid gap-8 bg-fluoro-pink p-8 text-ink lg:grid-cols-2 lg:items-center">
+        <section className="frame shadow-hard mt-16 grid gap-8 bg-cobalt p-8 text-paper lg:grid-cols-2 lg:items-center">
           <p className="poster-line mb-0">
             One hoodie
             <br />
@@ -277,29 +278,21 @@ function HomeRoute() {
 
         <section className="mt-16">
           <h2 className="mb-8">Some of our happy customers</h2>
-          <div className="grid grid-cols-2 items-start gap-8 lg:grid-cols-5 lg:gap-4">
-            {customers.map(({ img, alt, caption }, index) => (
+          <div className="grid grid-flow-dense auto-rows-48 grid-cols-2 gap-4 lg:auto-rows-72 lg:grid-cols-4">
+            {customers.map(({ img, alt, caption, span }, index) => (
               <Figure
                 key={alt}
                 n={firstCustomerFigureNumber + index}
                 label={caption}
                 italic
-                className={`${printTilts[index]} ${printOffsets[index]}`}
+                className={span}
               >
-                <div className="photo-print hover:rotate-5">
-                  <img
-                    src={tapes[index % tapes.length]}
-                    alt=""
-                    aria-hidden="true"
-                    className="tape"
-                  />
-                  <img
-                    src={img}
-                    alt={alt}
-                    loading="lazy"
-                    className="block aspect-4/5 w-full object-cover"
-                  />
-                </div>
+                <img
+                  src={img}
+                  alt={alt}
+                  loading="lazy"
+                  className="frame min-h-0 w-full flex-1 object-cover"
+                />
               </Figure>
             ))}
           </div>

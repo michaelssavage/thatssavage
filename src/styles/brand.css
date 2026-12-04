@@ -6,7 +6,6 @@
   --fluoro-pink: #ff48b0;
   --cobalt: #2340c9;
   --lime-green: #44d62c;
-  --blush: #f2cdcf;
 
   --font-chango: "Chango", "Arial Black", sans-serif;
   --font-oswald: "Oswald", "Arial Narrow", sans-serif;
@@ -36,7 +35,6 @@
   --color-fluoro-pink: var(--fluoro-pink);
   --color-cobalt: var(--cobalt);
   --color-lime-green: var(--lime-green);
-  --color-blush: var(--blush);
 
   --font-chango: var(--font-chango);
   --font-oswald: var(--font-oswald);

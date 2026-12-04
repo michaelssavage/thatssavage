@@ -1,4 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
 
 const contents = [
   { name: "Home", link: "/" },
@@ -6,6 +7,8 @@ const contents = [
   { name: "About", link: "/about" },
   { name: "Contact", link: "/contact" },
 ] as const;
+
+const logoText = "That's Savage";
 
 const stripe = [
   "bg-fluoro-pink",
@@ -28,9 +31,18 @@ export const Navbar = () => {
       <div className="sheet grid justify-items-center gap-4 py-4 lg:flex lg:items-center lg:justify-between xl:grid xl:grid-cols-3">
         <Link
           to="/"
-          className="misprint-small font-chango text-2xl text-ink uppercase no-underline xl:justify-self-start"
+          aria-label={logoText}
+          className="letter-pop misprint-small font-chango text-2xl text-ink uppercase no-underline xl:justify-self-start"
         >
-          That&apos;s Savage
+          {Array.from(logoText, (letter, index) => (
+            <span
+              key={index}
+              aria-hidden="true"
+              style={{ "--letter": index } as CSSProperties}
+            >
+              {letter}
+            </span>
+          ))}
         </Link>
         <nav aria-label="Contents">
           <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0">
