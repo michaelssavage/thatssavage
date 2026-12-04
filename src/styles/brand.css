@@ -15,6 +15,7 @@
   --shadow-hard: 4px 4px 0 var(--ink);
   --shadow-hard-pressed: 2px 2px 0 var(--ink);
   --misprint: 5px 5px 0 var(--fluoro-pink);
+  --misprint-small: 3px 3px 0 var(--fluoro-pink);
   --misprint-double: 8px 5px 0 var(--fluoro-pink), -6px -4px 0 var(--cobalt);
 
   --space-1: 8px;

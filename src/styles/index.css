@@ -10,6 +10,10 @@
   text-shadow: var(--misprint);
 }
 
+@utility misprint-small {
+  text-shadow: var(--misprint-small);
+}
+
 @utility misprint-double {
   text-shadow: var(--misprint-double);
 }
@@ -28,10 +32,11 @@
   :root {
     --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     --grain-image-cream: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .74 0 0 0 0 .55 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --natural-paper: url("/natural-paper.png");
   }
 
   html {
-    background-color: var(--paper);
+    background-color: #ffffff;
     overscroll-behavior: none;
   }
 
@@ -215,47 +220,6 @@
     border: var(--border-frame);
   }
 
-  /* Double rule: two 1px lines, 3px apart. */
-  .rule-double {
-    border-top: var(--border-hairline);
-    &::before {
-      content: "";
-      display: block;
-      margin-top: 3px;
-      border-top: var(--border-hairline);
-    }
-  }
-
-  .test-strip {
-    display: flex;
-    outline: 1px solid var(--ink);
-    & > span {
-      width: 14px;
-      height: 14px;
-    }
-  }
-
-  /* Masthead: Chango 112px, fitted to the sheet width when narrower; wraps to two lines on phones. */
-  .masthead-link {
-    display: block;
-    container-type: inline-size;
-  }
-  .masthead-word {
-    display: block;
-    font-family: var(--font-chango);
-    font-size: 38px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1;
-    text-align: center;
-    text-shadow: var(--misprint);
-    text-transform: uppercase;
-    @media (width >= theme(--breakpoint-sm)) {
-      font-size: min(112px, calc(100cqw / 12.4));
-      white-space: nowrap;
-    }
-  }
-
   /* Buttons */
   .button {
     display: inline-flex;
@@ -319,63 +283,6 @@
     padding: 0 var(--space-1);
     border: var(--border-hairline);
     line-height: 20px;
-  }
-
-  /* Registration marks and halftone fade in the hero. */
-  .halftone-fade {
-    position: absolute;
-    top: -32px;
-    right: -32px;
-    width: 70%;
-    aspect-ratio: 1;
-    background: radial-gradient(
-        circle at center,
-        var(--cobalt) 2px,
-        transparent 2.5px
-      )
-      0 0 / 9px 9px;
-    mask-image: radial-gradient(
-      circle at 70% 30%,
-      var(--ink) 10%,
-      transparent 70%
-    );
-  }
-
-  /* Sideways barcode label down the hero's edge. */
-  .barcode {
-    display: flex;
-    gap: var(--space-1);
-  }
-  .barcode-bars {
-    width: 40px;
-    border-block: 6px solid var(--paper);
-    background: repeating-linear-gradient(
-      to bottom,
-      var(--ink) 0 3px,
-      var(--paper) 3px 5px,
-      var(--ink) 5px 6px,
-      var(--paper) 6px 9px,
-      var(--ink) 9px 13px,
-      var(--paper) 13px 14px,
-      var(--ink) 14px 15px,
-      var(--paper) 15px 19px,
-      var(--ink) 19px 21px,
-      var(--paper) 21px 22px,
-      var(--ink) 22px 25px,
-      var(--paper) 25px 28px,
-      var(--ink) 28px 29px,
-      var(--paper) 29px 31px,
-      var(--ink) 31px 34px,
-      var(--paper) 34px 37px
-    );
-  }
-  .barcode-text {
-    display: flex;
-    justify-content: space-between;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    writing-mode: vertical-rl;
   }
 
   .dropcap::first-letter {
@@ -508,10 +415,10 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.15;
+      opacity: 0.8;
       mix-blend-mode: multiply;
-      background-image: var(--grain-image);
-      background-size: 160px 160px;
+      background-image: var(--natural-paper);
+      background-size: 500px 500px;
     }
   }
 
@@ -596,4 +503,8 @@
     transition-duration: 0.01ms;
     scroll-behavior: auto;
   }
+}
+
+body .nl-wrap {
+  display: none;
 }

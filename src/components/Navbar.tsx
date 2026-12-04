@@ -1,46 +1,61 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { DateLine } from "components/date-line";
-import { Masthead } from "components/masthead";
 
 const contents = [
-  { name: "Home", link: "/", tint: "bg-ink text-paper" },
-  { name: "Prints", link: "/prints", tint: "bg-cobalt text-paper" },
-  { name: "About", link: "/about", tint: "bg-fluoro-pink text-ink" },
-  { name: "Contact", link: "/contact", tint: "bg-lemon-yellow text-ink" },
+  { name: "Home", link: "/" },
+  { name: "Prints", link: "/prints" },
+  { name: "About", link: "/about" },
+  { name: "Contact", link: "/contact" },
 ] as const;
 
-const Rule = () => (
-  <div className="sheet" aria-hidden="true">
-    <div className="rule-double" />
-  </div>
-);
+const stripe = [
+  "bg-fluoro-pink",
+  "bg-lemon-yellow",
+  "bg-cobalt",
+  "bg-lime-green",
+  "bg-ink",
+];
 
 export const Navbar = () => {
   const { pathname } = useLocation();
 
   return (
-    <>
-      <header>
-        <DateLine />
-        <Masthead />
-      </header>
-      <Rule />
-      <nav aria-label="Contents" className="sheet py-2">
-        <ul className="m-0 grid list-none grid-cols-2 border-t border-l border-ink p-0 md:grid-cols-4">
-          {contents.map(({ name, link, tint }) => (
-            <li key={link} className="border-r border-b border-ink">
-              <Link
-                to={link}
-                aria-current={pathname === link ? "page" : undefined}
-                className={`label flex min-h-12 items-center justify-center no-underline aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4 hover:underline ${tint}`}
-              >
-                {name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <Rule />
-    </>
+    <header>
+      <div aria-hidden="true" className="grid h-2 grid-cols-5">
+        {stripe.map((colour) => (
+          <span key={colour} className={colour} />
+        ))}
+      </div>
+      <div className="sheet grid justify-items-center gap-4 py-4 lg:flex lg:items-center lg:justify-between xl:grid xl:grid-cols-3">
+        <Link
+          to="/"
+          className="misprint-small font-chango text-2xl text-ink uppercase no-underline xl:justify-self-start"
+        >
+          That&apos;s Savage
+        </Link>
+        <nav aria-label="Contents">
+          <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0">
+            {contents.map(({ name, link }) => (
+              <li key={link}>
+                <Link
+                  to={link}
+                  aria-current={pathname === link ? "page" : undefined}
+                  className="label flex min-h-10 items-center border-2 border-ink px-4 text-ink no-underline hover:bg-ink hover:text-paper aria-[current=page]:bg-ink aria-[current=page]:text-paper"
+                >
+                  {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a
+          href="https://wa.me/353872105305"
+          target="_blank"
+          rel="noreferrer"
+          className="label flex min-h-12 items-center border-2 border-ink bg-lime-green px-6 text-ink no-underline hover:bg-ink hover:text-paper xl:justify-self-end"
+        >
+          WhatsApp us
+        </a>
+      </div>
+    </header>
   );
 };

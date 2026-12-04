@@ -41,8 +41,6 @@ const customers = [
 
 const tapes = [tapeOne, tapeTwo];
 
-const garments = ["T-shirts", "Hoodies", "Jerseys", "Hats"];
-
 const tickerWords = [
   "Workwear",
   "Hens",
@@ -87,48 +85,45 @@ function HomeRoute() {
   return (
     <main>
       <div className="sheet mt-4">
-        <section className="frame relative grid gap-8 bg-blush p-10 text-ink md:pr-24 lg:grid-cols-5 lg:items-center lg:p-8 lg:pr-24">
-          <div className="barcode absolute inset-y-8 right-8 max-md:hidden">
-            <div aria-hidden="true" className="barcode-bars" />
-            <ul className="barcode-text label" aria-label="What we print on">
-              {garments.map((garment) => (
-                <li key={garment}>{garment}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:order-2 lg:col-span-3">
-            <h1 className="hyphens-none">
+        <section className="grid justify-items-center gap-4 py-4 lg:grid-cols-2 lg:items-center lg:gap-x-8">
+          <div className="text-center lg:justify-self-start lg:text-left">
+            <h1 className="poster-line hyphens-none group text-shadow-none">
               No minimum
-              <br className="max-xl:hidden" /> order.
+              <br /> order
+              <span className="group-hover:hidden">.</span>
+              <span className="group-hover:inline hidden">!</span>
             </h1>
-            <p className="mb-4 text-2xl italic">
+            <p className="mb-2 text-xl italic">
               There are enough rules in life. That&apos;s showbiz baby!
             </p>
-            <p className="button mb-4">T-shirts from €20 · Hoodies from €35</p>
-            <div className="flex flex-wrap items-center gap-4">
-              <Link to="/contact" className="button">
-                Get a quote →
-              </Link>
-              <PageLink to="/prints">See the prints</PageLink>
-            </div>
+            <p className="price-line mb-0">
+              <mark className="bg-transparent bg-linear-to-t from-lemon-yellow from-50% to-transparent to-50% text-ink box-decoration-clone">
+                T-shirts from €20 · Hoodies from €35
+              </mark>
+            </p>
           </div>
 
-          <div className="relative w-fit lg:order-1 lg:col-span-2">
-            <div aria-hidden="true" className="halftone-fade" />
-            <Figure
-              n={heroFigureNumber}
-              label="Mr. Savage himself"
-              className="relative"
-            >
-              {/* TODO(owner): self-portrait.png is the only off-palette element on the site (salmon and light blue fills). Ask about a riso recolour. */}
+          <div className="flex flex-wrap items-center justify-center gap-4 lg:order-last lg:col-span-2">
+            <Link to="/contact" className="button">
+              Get a quote →
+            </Link>
+            <PageLink to="/prints">See the prints</PageLink>
+          </div>
+
+          <Figure
+            n={heroFigureNumber}
+            label="Mr. Savage himself"
+            className="lg:order-first lg:justify-self-end"
+          >
+            <div className="frame shadow-hard bg-cobalt px-8 pt-4">
               <img
                 src="/self-portrait.png"
                 alt="Self portrait"
                 fetchPriority="high"
-                className="size-72 object-contain lg:size-80"
+                className="size-64 object-contain sm:size-80 hover:scale-x-[-1]"
               />
-            </Figure>
-          </div>
+            </div>
+          </Figure>
         </section>
       </div>
 
@@ -207,14 +202,13 @@ function HomeRoute() {
               label="Poster prints"
               className="max-sm:col-span-2"
             >
-              <div className="flex aspect-square max-sm:aspect-auto flex-col justify-between gap-4 grain bg-fluoro-pink p-4 text-ink">
+              <div className="flex aspect-square max-sm:aspect-auto flex-col justify-between gap-4 grain bg-paper p-4 text-ink border-ink-muted border-1">
                 <p className="mb-0 font-chango text-3xl leading-tight lg:max-xl:text-xl">
                   “Be Grand Hi!”
                 </p>
                 <p className="mb-0 font-chango text-3xl leading-tight lg:max-xl:text-xl">
                   “That&apos;s a Holy Tarra”
                 </p>
-                <p className="label mb-0">Irish sayings on paper</p>
               </div>
             </Figure>
           </div>
@@ -263,23 +257,19 @@ function HomeRoute() {
                 italic
                 className={`${printTilts[index]} ${printOffsets[index]}`}
               >
-                <div className="photo-print group">
+                <div className="photo-print hover:rotate-5">
                   <img
                     src={tapes[index % tapes.length]}
                     alt=""
                     aria-hidden="true"
                     className="tape"
                   />
-                  <div
-                    className={`halftone ${index % 2 === 0 ? "" : "halftone-flip"}`}
-                  >
-                    <img
-                      src={img}
-                      alt={alt}
-                      loading="lazy"
-                      className="block aspect-4/5 w-full object-cover grayscale transition-[filter] duration-300 group-hover:grayscale-0"
-                    />
-                  </div>
+                  <img
+                    src={img}
+                    alt={alt}
+                    loading="lazy"
+                    className="block aspect-4/5 w-full object-cover"
+                  />
                 </div>
               </Figure>
             ))}
