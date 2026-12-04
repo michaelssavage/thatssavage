@@ -131,7 +131,7 @@ function HomeRoute() {
                 src="/self-portrait.png"
                 alt="Self portrait"
                 fetchPriority="high"
-                className="size-64 object-contain sm:size-80 hover:scale-x-[-1]"
+                className="size-64 select-none object-contain hover:-scale-x-100 active:-scale-x-100 sm:size-80"
               />
             </div>
           </Figure>
@@ -147,7 +147,7 @@ function HomeRoute() {
 
       <section className="mt-16 grid lg:grid-cols-2">
         <div className="group flex flex-col justify-center px-4 py-6 md:px-8">
-          <article className="frame shadow-hard w-11/12 max-w-md -rotate-2 self-start bg-paper p-4 transition-transform duration-300 group-has-hover:-translate-x-2 group-has-hover:-translate-y-4 group-has-hover:-rotate-3">
+          <article className="frame shadow-hard w-11/12 max-w-md -rotate-2 self-start bg-paper p-4 transition-transform duration-300 group-has-hover:-translate-x-2 group-has-active:-translate-x-2 group-has-hover:-translate-y-4 group-has-active:-translate-y-4 group-has-hover:-rotate-3 group-has-active:-rotate-3">
             <h2 className="text-2xl">From sketch to sleeve</h2>
             <p>
               Over 10 years of design and printing. We draw the logo, make a
@@ -155,7 +155,7 @@ function HomeRoute() {
             </p>
             <PageLink to="/about">How we print</PageLink>
           </article>
-          <article className="frame shadow-hard relative -mt-2 w-11/12 max-w-md rotate-1 self-end bg-cobalt p-4 text-paper transition-transform duration-300 group-has-hover:translate-x-2 group-has-hover:rotate-2">
+          <article className="frame shadow-hard relative -mt-2 w-11/12 max-w-md rotate-1 self-end bg-cobalt p-4 text-paper transition-transform duration-300 group-has-hover:translate-x-2 group-has-active:translate-x-2 group-has-hover:rotate-2 group-has-active:rotate-2">
             <img
               src={shamrock}
               alt=""
@@ -169,7 +169,7 @@ function HomeRoute() {
             </p>
             <PageLink to="/about">About us</PageLink>
           </article>
-          <article className="frame shadow-hard relative -mt-4 w-11/12 max-w-md -rotate-1 self-center bg-fluoro-pink p-4 transition-transform duration-300 group-has-hover:translate-y-6 group-has-hover:-rotate-2">
+          <article className="frame shadow-hard relative -mt-4 w-11/12 max-w-md -rotate-1 self-center bg-fluoro-pink p-4 transition-transform duration-300 group-has-hover:translate-y-6 group-has-active:translate-y-6 group-has-hover:-rotate-2 group-has-active:-rotate-2">
             <h2 className="text-2xl">Ready when you need it</h2>
             {/* TODO(owner): confirm the number of working days with the owner, then restore the "Fast turnaround" heading with that number. Do not invent one. */}
             <p>
