@@ -180,7 +180,7 @@ function HomeRoute() {
           </article>
         </div>
 
-        <div className="flex min-w-0 flex-col justify-center gap-4 py-6">
+        <div className="flex min-w-0 flex-col justify-center gap-4 pt-10 pb-6 lg:pt-6">
           <div
             ref={galleryRef}
             role="region"

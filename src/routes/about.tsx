@@ -95,7 +95,7 @@ function AboutRoute() {
               <Fold
                 key={question}
                 tint={index === 0 ? "bg-ink text-paper" : "text-ink"}
-                summary={<h3 className="mb-0">{question}</h3>}
+                summary={<h3 className="mb-0 max-xs:pr-12">{question}</h3>}
               >
                 <p className="mb-0 max-w-prose">{answer}</p>
               </Fold>
